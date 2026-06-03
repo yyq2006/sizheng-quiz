@@ -288,6 +288,14 @@ a{color:var(--color-accent);text-decoration:none}
   position:fixed;inset:24px;border-radius:var(--radius-window);
   display:flex;flex-direction:column;overflow:hidden;
 }
+/* 主窗口本身不模糊: 题目两侧露出清晰背景图, 只有内容卡片是毛玻璃 */
+.app.glass-window{
+  background:transparent;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  border-color:rgba(255,255,255,0.15);
+}
+.app.glass-window::before{display:none}
 .app-body{flex:1;overflow:hidden;display:flex;flex-direction:column}
 .screen{flex:1;overflow-y:auto;padding:var(--space-7) var(--space-7) var(--space-9);scrollbar-gutter:stable}
 .screen::-webkit-scrollbar{width:10px}
@@ -299,8 +307,12 @@ a{color:var(--color-accent);text-decoration:none}
 .back-btn:hover{opacity:0.75}
 
 .hero{padding:var(--space-7) 0 var(--space-8);text-align:center;max-width:var(--max-content);margin:0 auto}
-.hero h1{font-family:var(--font-serif);font-size:var(--fs-h1);font-weight:700;letter-spacing:-0.022em;line-height:1.15;margin-bottom:12px}
-.hero p{font-size:var(--fs-body-lg);color:var(--color-text-secondary)}
+.hero h1{font-family:var(--font-serif);font-size:var(--fs-h1);font-weight:700;letter-spacing:-0.022em;line-height:1.15;margin-bottom:12px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,0.45)}
+.hero p{font-size:var(--fs-body-lg);color:rgba(255,255,255,0.92);text-shadow:0 1px 8px rgba(0,0,0,0.4)}
+/* 直接坐在清晰背景图上的文字: 加阴影保证可读 */
+.section-title,.back-btn,.wrong-count,.q-meta .pill-badge{text-shadow:0 1px 8px rgba(0,0,0,0.35)}
+.section-title{color:#fff}
+.back-btn{color:#fff!important}
 
 .resume-banner{
   display:flex;align-items:center;justify-content:space-between;gap:16px;
